@@ -1,0 +1,45 @@
+﻿@* Adds a namespace that allows you to use events like onclick, oninput in Blazor.*@
+@using Microsoft.AspNetCore.Components.Web
+@namespace Real_Time_Chat.Pages
+@* Allows MVC/ASP.NET Tag Helpers to be used inside Razor pages, such as <form asp-action="...">.*@
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <base href="~/" />
+    <link rel="stylesheet" href="css/bootstrap/bootstrap.min.css" />
+    <link href="css/site.css" rel="stylesheet" />
+    <link href="Real_Time_Chat.styles.css" rel="stylesheet" />
+
+  @*   is a Blazor component that allows you to add dynamic
+    <title>, <meta> and <link> elements from any Razor component. *@
+    <component type="typeof(HeadOutlet)" render-mode="ServerPrerendered" />
+</head>
+<body>
+@*     Layout يعرض المحتوى الخاص بالصفحة التي تستخدم هذا
+ *@    
+ @RenderBody()
+
+@*     Blazor server اجهة رسائل الخطأ الجاهزة التي تظهر إذا حصل خطأ في *@    
+ <div id="blazor-error-ui">
+        <environment include="Staging,Production">
+            An error has occurred. This application may no longer respond until reloaded.
+        </environment>
+        <environment include="Development">
+            An unhandled exception has occurred. See browser dev tools for details.
+        </environment>
+        <a href="" class="reload">Reload</a>
+        <a class="dismiss">🗙</a>
+    </div>
+
+@*     
+    الاساسي لتشغيل تطبيق js  ملف
+    Blazor Server
+   والتواصل مع الخادم عبر .
+    SignalR *@
+   <script src="_framework/blazor.server.js"></script>
+</body>
+</html>

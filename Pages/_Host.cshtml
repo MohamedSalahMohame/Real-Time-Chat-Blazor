@@ -1,0 +1,14 @@
+﻿@* This is the most important page in Blazor Server.
+Its function:
+Run the Blazor application
+Download Blazor's JavaScript *@
+
+@page "/"
+@namespace Real_Time_Chat.Pages
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    Layout = "_Layout";
+}
+
+@* Load App.razor *@
+<component type="typeof(App)" render-mode="ServerPrerendered" />

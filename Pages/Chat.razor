@@ -1,0 +1,82 @@
+﻿
+@page "/chat"
+
+@* Import SignalR Client library*@
+@* We need it to establish a connection with ChatHub.*@
+@using Microsoft.AspNetCore.SignalR.Client
+@inject NavigationManager Navigation
+
+<h3>Real Time Chat</h3>
+
+<div class="mb-2">
+    <input @bind="user" placeholder="Your Name" />
+</div>
+
+<div class="mb-2">
+    <input @bind="message" placeholder="Type Message" />
+    <button @onclick="SendMessage">Send</button>
+</div>
+
+<hr />
+
+<ul>
+    @foreach (var msg in messages)
+    {
+        <li>@msg</li>
+    }
+</ul>
+
+@code {
+
+    //Define communication with SignalR 
+    //This variable represents the connection between the browser and the server.
+
+
+    HubConnection hubConnection;
+
+    string user;
+    string message;
+
+    // This is a list for storing messages.
+    // Every message is added here.
+    List<string> messages = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+
+        // Create a SignalR connection.
+        hubConnection = new HubConnectionBuilder()
+        //Connect to the Hub on the server. It is the same one we knew in Program.cs
+        .WithUrl(Navigation.ToAbsoluteUri("/chathub"))
+        //Building connection.
+        .Build();
+
+
+
+        // This line means:
+        // When the client receives an event named: ReceiveMessage, execute the following code.
+        // Note that the name of the event is the same as the one on the server.
+        hubConnection.On<string, string>("ReceiveMessage", (user, message) =>
+        {
+            //Add the message to the message list.
+            messages.Add($"{user} : {message}");
+            //This tells Blazor: New data updated → Redraw the page.
+            InvokeAsync(StateHasChanged);
+        });
+
+        //Initiate communication with the server.Without this line, the chat will not work.
+        await hubConnection.StartAsync();
+    }
+
+
+    async Task SendMessage()
+    {
+        if (!string.IsNullOrEmpty(message))
+        {
+            //This calls a function on the server called: SendMessage
+            await hubConnection.SendAsync("SendMessage", user, message);
+           //Clear the message box after sending
+            message = "";
+        }
+    }
+}

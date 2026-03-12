@@ -1,0 +1,25 @@
+﻿@* This is the root of the application.
+
+His job:
+
+Routing management
+
+Download Layout *@
+
+
+
+@* Responsible for in-app guidance. *@
+<Router AppAssembly="@typeof(App).Assembly">
+    <Found Context="routeData">
+@* Displays the requested page according to the URL and applies a Layout (MainLayout) to it.*@    
+ <RouteView RouteData="@routeData" DefaultLayout="@typeof(MainLayout)" />
+        <FocusOnNavigate RouteData="@routeData" Selector="h1" />
+    </Found>
+@*     Displays a message if there is no page matching the URL.
+ *@    <NotFound>
+        <PageTitle>Not found</PageTitle>
+        <LayoutView Layout="@typeof(MainLayout)">
+            <p role="alert">Sorry, there's nothing at this address.</p>
+        </LayoutView>
+    </NotFound>
+</Router>
